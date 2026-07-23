@@ -1,0 +1,35 @@
+---
+- hosts: ubuntu
+
+  tasks:
+
+    - name: sudo update
+      apt:
+        update_cache: yes
+        upgrade: dist
+        lock_timeout: 300
+      notify: apt cache updated
+
+    - name: Installing nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present 
+
+    - name: Copy nginx Configuration
+      copy:
+        src: nginx.conf
+        dest: /etc/nginx/nginx.conf
+      notify: Restart Nginx
+
+  handlers:
+
+    - name: apt cache updated
+      debug:
+        msg: "The apt cache was updated succes"
+
+    - name: Restart Nginx
+      service:
+        name: nginx
+        state: restarted
+
+

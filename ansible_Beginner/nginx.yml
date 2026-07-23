@@ -1,0 +1,25 @@
+---
+- hosts: web
+  
+  become: yes
+
+  tasks:
+
+    - name: Update packages
+      apt:
+        update_cache: yes
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start ngnix
+      service:
+        name: nginx
+        state: started
+
+    - name: Enable nginx
+      service:
+        name: nginx
+        enabled: yes

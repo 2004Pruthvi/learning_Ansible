@@ -1,0 +1,6 @@
+---
+- hosts: web
+  tasks:
+
+    - name: Ping server
+      ping:

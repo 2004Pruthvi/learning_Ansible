@@ -1,0 +1,2 @@
+hostname: database
+max_connections: 1000

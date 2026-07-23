@@ -1,0 +1,12 @@
+---
+- hosts: localhost
+  connection: local
+  gather_facts: no
+
+  tasks:
+    - name: Get caller identity
+      amazon.aws.aws_caller_info:
+      register: aws_info
+
+    - debug:
+        var: aws_info

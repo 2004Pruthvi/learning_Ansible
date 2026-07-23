@@ -1,0 +1,55 @@
+---
+- hosts: all
+
+  tasks:
+    - name: Upadate apt cache     
+      apt:
+        update_cache: yes
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Install package
+      apt:
+        name: "{{ package_name }}"
+        state: present
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Print port
+      debug:
+        msg: "Application runs on port {{ app_port }}"
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Ubuntu
+      debug:
+        msg: "Ubuntu Server"
+      when: ansible_distribution == "Ubuntu"
+
+    - name: RedHat
+      debug:
+        msg: "RedHat Server"
+      when: ansible_distribution == "RedHat"
+
+    - debug: 
+        var: company
+      when: ansible_distribution == "Ubuntu"
+      
+    - name: Show hostname
+      debug: 
+        var: ansible_hostname
+      when: ansible_distribution == "Ubuntu"
+
+
+    - name: Show OS
+      debug: 
+        var: ansible_distribution
+      when: ansible_distribution == "Ubuntu"
+
+
+    - name: Show RAM
+      debug: 
+        var: ansible_memtotal_mb
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Show Kernel
+      debug: 
+        var: ansible_kernel
+      when: ansible_distribution == "Ubuntu"

@@ -1,0 +1,59 @@
+---
+- hosts: all
+
+  tasks:
+    - name: Checking OS
+      debug:
+        var: ansible_distribution
+
+    - name: Ubuntu apt update
+      apt:
+        update_cache: yes
+
+      when: ansible_distribution == "Ubuntu"
+    
+    - name: RedHatydnf update
+      dnf:
+        update_cache: yes
+
+      when: ansible_distribution == "RedHat"
+
+    - name: Check Java installation
+      command: java --version
+      register: java_version
+      ignore_errors: yes
+      changed_when: false
+
+    - name: Display Java version
+      debug:
+        var: java_version.stdout
+
+    - name: Install Java
+      apt:
+        name: openjdk-21-jdk
+        state: present
+        update_cache: yes
+
+      when:
+        - ansible_distribution == "Ubuntu"
+        - java_version.rc !=0
+
+
+    - name: Validate RAM size
+      debug:
+        msg: "Enough RAM"
+      when: ansible_memtotal_mb > 1024
+
+    - name: Get Hostname
+      command: hostname
+      register: host_name
+
+    - name: Show Hostname
+      debug:
+        var: host_name.stdout
+      
+    - name: Hostname validation
+      debug:
+        msg: "Hostname matchs inventory"
+
+      when: ansible_hostname == inventory_hostname

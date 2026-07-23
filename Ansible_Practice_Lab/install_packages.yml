@@ -1,0 +1,40 @@
+---
+- hosts: all
+  
+  tasks:
+
+    - name: Updating packages
+      apt:
+        update_cache: yes
+        upgrade: dist
+        lock_timeout: 300
+      when: ansible_distribution == "Ubuntu"
+        
+    - name: Updating packages
+      dnf:
+        update_cache: yes
+
+      when: ansible_distribution == "RedHat"
+
+    - name: Install multiple packages
+      apt:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - git
+        - curl
+        - tree
+        - htop
+
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Install multiple packages
+      dnf:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - git
+        - curl
+        - tree
+
+      when: ansible_distribution == "RedHat"

@@ -1,0 +1,19 @@
+---
+- hosts: web
+
+  become: yes
+
+  tasks:
+
+    - name: Create directory 
+      file:
+        path: /opt/company
+
+    - name: Create user
+      user:
+        name: devops
+
+
+    - name: Show OS
+      debug:
+        var: ansible_distribution

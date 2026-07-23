@@ -1,0 +1,3 @@
+---
+# defaults file for nginx
+  app_port: 80

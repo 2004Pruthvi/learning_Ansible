@@ -1,0 +1,29 @@
+---
+
+- hosts: web
+  
+  vars:
+
+    packages:
+
+      - git
+      - curl
+      - tree
+
+    become: yes
+
+    tasks:
+
+      - name: "{{ packages }}"
+
+      - apt:
+
+        state: present
+
+        register: package_details
+
+      - debug:
+       
+        var: package_details.stdout 
+
+

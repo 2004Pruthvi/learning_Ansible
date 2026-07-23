@@ -1,0 +1,19 @@
+---
+- hosts: web
+  become: yes
+
+
+  vars:
+
+    username: devops
+
+  tasks:
+    - name: Create User
+
+      user:
+
+        name: "{{ username }}"
+
+    - debug:
+
+        msg: "{{ username }} created successfully"

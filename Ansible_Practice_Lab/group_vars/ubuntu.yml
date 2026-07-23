@@ -1,0 +1,4 @@
+package_name: nginx
+app_port: 8080
+app_user: ubuntu
+

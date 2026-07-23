@@ -1,0 +1,5 @@
+Hostname: {{ ansible_hostname }}4
+OS: {{ anisble_distribution }}
+Kernel: {{ anisble_kernel }}
+RAM: {{ ansible_memtotal_mb }} MB
+IP: {{ ansible_default-ipv4.address }}

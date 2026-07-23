@@ -1,0 +1,27 @@
+---
+- hosts: all
+  
+  vars:
+    users:
+      - devops
+      - developer
+      - tester
+    
+  tasks: 
+
+    - name: Create users
+      user:
+        name: "{{ item }}"
+        state: present
+
+      when: ansible_distribution == "Ubuntu"
+
+      loop: "{{ users }}"
+    
+    - name: Create users
+      user:
+        name: "{{ item }}"
+        state: present
+      when: ansible_distribution == "RedHat"
+
+      loop: "{{ users }}"

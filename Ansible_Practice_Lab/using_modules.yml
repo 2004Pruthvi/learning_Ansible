@@ -1,0 +1,49 @@
+---
+- hosts: all
+
+  tasks:
+
+    #file module
+    - name: Create directory
+      file:
+        path: /opt/devops
+        state: directory
+
+    - name: Create file
+      file:
+        path: /opt/devops/readme.txt
+        state: touch
+
+    - name: Create file
+      file:
+        path: /opt/devops/test.txt
+        state: touch
+
+    - name: Set permissions
+      file: 
+        path: /opt/devops
+        mode: "0755"
+
+    #ansible builtin shell module
+    - name: Adding sample texts
+      ansible.builtin.shell: echo "Welcone to Ansible DevOps" > /opt/devops/test.txt
+
+      when: ansible_distribution == "Ubuntu"
+
+    #Copy module  
+    - name: Copy readme file
+      copy:
+        src: /opt/devops/test.txt
+        dest: /tmp/
+        remote_src: yes
+
+      when: ansible_distribution == "Ubuntu"
+
+    #Template module
+    - name: Generate system info
+      template:
+        src: templates/info.j2
+        dest: /tmp/system-info.txt
+
+      when: ansible_distribution == "Ubuntu"
+

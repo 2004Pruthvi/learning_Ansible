@@ -1,0 +1,9 @@
+2026-07-22 06:33:07,298 p=4970 u=ec2-user n=ansible | PLAY [ubuntu] ******************************************************************
+2026-07-22 06:33:07,307 p=4970 u=ec2-user n=ansible | TASK [Gathering Facts] *********************************************************
+2026-07-22 06:33:10,085 p=4970 u=ec2-user n=ansible | ok: [ubuntu-server]
+2026-07-22 06:33:10,104 p=4970 u=ec2-user n=ansible | TASK [nginx : Install nginx] ***************************************************
+2026-07-22 06:33:16,969 p=4970 u=ec2-user n=ansible | ok: [ubuntu-server]
+2026-07-22 06:33:16,978 p=4970 u=ec2-user n=ansible | TASK [nginx : Start nginx] *****************************************************
+2026-07-22 06:33:17,976 p=4970 u=ec2-user n=ansible | ok: [ubuntu-server]
+2026-07-22 06:33:18,008 p=4970 u=ec2-user n=ansible | PLAY RECAP *********************************************************************
+2026-07-22 06:33:18,008 p=4970 u=ec2-user n=ansible | ubuntu-server              : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

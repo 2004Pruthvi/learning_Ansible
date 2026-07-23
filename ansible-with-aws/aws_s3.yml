@@ -1,0 +1,11 @@
+---
+- hosts: localhost
+  connection: local
+
+  tasks:
+
+    - amazon.aws.s3_bucket:
+        name: pruthvi-devops-demo-2026
+        state: present
+        region: us-west-1
+        

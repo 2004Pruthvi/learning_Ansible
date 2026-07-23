@@ -1,0 +1,8 @@
+[ubuntu]
+ubuntu-server ansible_host=54.153.43.93 ansible_user=ubuntu
+
+[redhat]
+redhat-server ansible_host=54.193.54.70 ansible_user=ec2-user
+
+[all:vars]
+ansible_ssh_private_key_file=/home/ec2-user/Ansible_Practice_Lab/ansi-kp.pem 

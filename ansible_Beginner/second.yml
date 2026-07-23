@@ -1,0 +1,12 @@
+---
+- hosts: web
+
+  tasks:
+
+    - name: Get hostname
+      command: hostname
+      register: host
+
+    - name: Print hostname
+      debug:
+        var: host.stdout

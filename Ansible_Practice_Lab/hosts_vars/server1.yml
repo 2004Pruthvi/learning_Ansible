@@ -1,0 +1,2 @@
+hostname: web
+max_connections: 500

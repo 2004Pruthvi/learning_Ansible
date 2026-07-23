@@ -1,0 +1,38 @@
+---
+- hosts: localhost
+  connection: local
+
+  vars:
+    instance_id: "i-02fed226d1234d4aa"
+    desired_state: stopped
+
+  tasks:
+
+    - name: Create EC2 Key Pair
+      amazon.aws.ec2_key:
+        name: aws_ansible_kp
+        state: present
+
+    - amazon.aws.ec2_instance:
+
+        name: aws-with-ansible
+
+        image_id: ami-0fb110df4c5094d21
+
+        instance_type: t3.micro
+
+        key_name: aws_ansible_kp
+
+        security_group: default
+
+        region: us-west-1
+
+        wait: yes
+
+    - name: Manage EC2 Instance
+      amazon.aws.ec2_instance:
+        instance_ids:
+          - "{{ instance_id }}"
+        state: "{{ desired_state }}"
+
+
