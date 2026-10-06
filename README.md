@@ -9,7 +9,7 @@
 
 ---
 
-## 📌 Overview
+## Overview
 
 This repository contains hands-on **Ansible playbooks, roles, and configuration management labs** designed to automate server provisioning, application deployment, user configuration, and cloud infrastructure bootstrapping across Linux and AWS environments.
 
@@ -17,7 +17,7 @@ The modules demonstrate idempotent configuration management, reusable role archi
 
 ---
 
-## 📂 Laboratory Architecture
+## Laboratory Architecture
 
 ```text
 .
@@ -30,7 +30,7 @@ The modules demonstrate idempotent configuration management, reusable role archi
 
 ---
 
-## ⚙️ Core Ansible Capabilities Demonstrated
+## Core Ansible Capabilities Demonstrated
 
 * **Idempotent Playbooks:** Ensuring tasks only alter system state if the target configuration has drifted.
 * **Role Reusability:** Modular directory hierarchies separating tasks, handlers, variables, defaults, and templates for clean enterprise maintainability.
@@ -39,7 +39,7 @@ The modules demonstrate idempotent configuration management, reusable role archi
 
 ---
 
-## 🔒 Security Best Practices Note
+## Security Best Practices Note
 
 > [!IMPORTANT]
 > **SSH Key & Credential Safety:**
